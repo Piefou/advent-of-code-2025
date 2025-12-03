@@ -1,7 +1,7 @@
 FROM golang:1.25
-WORKKDIR /app
-COPY main.go .
+WORKDIR /app
 COPY input.txt .
-RUN CGO_ENABLED=0 GOOS=linux go build -o secret-entrance
+COPY main.go .
+RUN CGO_ENABLED=0 GOOS=linux go build -o secret-entrance main.go
 
-CMD ["secret-entrance"]
+CMD ["/app/secret-entrance"]
